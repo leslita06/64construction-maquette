@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>64 Construction · De la conception à la réalisation · Abidjan</title>
+<meta name="description" content="64 Construction, entreprise du Yeshi Group à Abidjan : conception, permis de construire, imagerie 3D, gros œuvre, second œuvre et suivi de chantier.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/sigle-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --vert:#87C456; --vert-f:#5E9B33; --vert-c:#EEF7E6;
+  --gris:#8B9093; --encre:#12171A; --encre-2:#1C2428; --texte:#3A4347;
+  --fond:#F6F7F4; --blanc:#fff; --ligne:#E3E6E1;
+  --r:18px; --ombre:0 20px 50px -20px rgba(18,23,26,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:Inter,system-ui,sans-serif;color:var(--texte);background:var(--fond);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:Sora,sans-serif;color:var(--encre);line-height:1.12;letter-spacing:-.02em}
+.wrap{width:min(1200px,92vw);margin:0 auto}
+.ico{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Bandeau maquette */
+.maquette{background:var(--encre);color:#cfd5d8;font-size:12.5px;text-align:center;padding:7px 12px;letter-spacing:.02em}
+.maquette b{color:var(--vert)}
+
+/* En-tête */
+header{position:sticky;top:0;z-index:50;background:rgba(246,247,244,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:.3s}
+header.scrolled{border-color:var(--ligne);box-shadow:0 6px 24px -18px rgba(0,0,0,.35)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:46px;width:auto}
+.brand span{font-family:Sora;font-weight:700;color:var(--encre);font-size:15px;line-height:1.1;white-space:nowrap}
+.brand small{display:block;font-family:Inter;font-weight:500;color:var(--gris);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.menu{display:flex;gap:26px;font-weight:500;font-size:15px;white-space:nowrap}
+.menu a{position:relative;padding:6px 0;color:var(--encre-2)}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--vert);transition:.25s}
+.menu a:hover::after{width:100%}
+.nav-cta{display:flex;align-items:center;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font-family:Sora;font-weight:600;font-size:15px;padding:14px 22px;border-radius:999px;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-vert{background:var(--vert);color:var(--encre);box-shadow:0 12px 28px -12px rgba(94,155,51,.7)}
+.btn-vert:hover{background:#95cf65}
+.btn-sombre{background:var(--encre);color:#fff}
+.btn-ligne{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+.btn-ligne:hover{background:rgba(255,255,255,.1)}
+.tel-link{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--encre);font-size:14.5px;white-space:nowrap}
+@media (max-width:1500px){.tel-link{display:none}}
+.brand{margin-right:12px}
+.burger{display:none;background:none;border:0;cursor:pointer;color:var(--encre)}
+
+/* Hero */
+.hero{position:relative;min-height:calc(100vh - 110px);display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url(img/chantier-ferraillage.jpg) center 40%/cover;transform:scale(1.06);animation:zoom 18s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(12,16,18,.92) 0%,rgba(12,16,18,.7) 45%,rgba(12,16,18,.15) 100%)}
+.hero .wrap{position:relative;z-index:2;padding:120px 0 70px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--vert)}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--vert)}
+.hero h1{color:#fff;font-size:clamp(40px,6.2vw,82px);font-weight:800;max-width:900px;margin:18px 0 22px}
+.hero h1 em{font-style:normal;color:var(--vert)}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);max-width:600px;color:#dfe5e7}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:70px;border-top:1px solid rgba(255,255,255,.18)}
+.hero-stats div{padding:24px 24px 0 0}
+.hero-stats strong{display:block;font-family:Sora;font-size:clamp(28px,3vw,40px);color:#fff;font-weight:700}
+.hero-stats span{font-size:14px;color:#b9c2c6}
+
+/* Sections */
+section{padding:110px 0}
+.titre{max-width:720px;margin-bottom:56px}
+.titre h2{font-size:clamp(32px,4vw,50px);margin:14px 0 16px}
+.titre p{font-size:18px}
+.eyebrow.dark{color:var(--vert-f)}
+.eyebrow.dark::before{background:var(--vert-f)}
+
+/* Bande métiers */
+.bande{background:var(--encre);color:#fff;padding:22px 0;overflow:hidden;white-space:nowrap}
+.bande-track{display:inline-flex;gap:48px;animation:defile 38s linear infinite;font-family:Sora;font-weight:600;font-size:18px}
+.bande-track span{display:inline-flex;align-items:center;gap:48px}
+.bande-track span::after{content:"";width:9px;height:9px;background:var(--vert);transform:rotate(45deg)}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* À propos */
+.apropos{display:grid;grid-template-columns:1.05fr 1fr;gap:70px;align-items:center}
+.apropos-img{position:relative}
+.apropos-img img{border-radius:var(--r);box-shadow:var(--ombre);aspect-ratio:4/5;object-fit:cover;width:100%}
+.badge-flot{position:absolute;right:-26px;bottom:40px;background:#fff;border-radius:16px;padding:20px 22px;box-shadow:var(--ombre);display:flex;gap:14px;align-items:center;max-width:270px}
+.badge-flot .pastille{width:48px;height:48px;border-radius:12px;background:var(--vert-c);color:var(--vert-f);display:grid;place-items:center}
+.badge-flot b{font-family:Sora;color:var(--encre);display:block;font-size:15px}
+.badge-flot small{font-size:13px;color:var(--gris)}
+.apropos h2{font-size:clamp(30px,3.6vw,46px);margin:14px 0 22px}
+.apropos p{margin-bottom:16px;font-size:17px}
+.checks{list-style:none;margin:26px 0 32px;display:grid;gap:12px}
+.checks li{display:flex;gap:12px;align-items:flex-start;font-weight:500;color:var(--encre-2)}
+.checks .ico{color:var(--vert-f);margin-top:2px}
+
+/* Services */
+.services{background:#fff}
+.grille-services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.carte{position:relative;background:var(--fond);border:1px solid var(--ligne);border-radius:var(--r);padding:34px 30px;transition:.3s;overflow:hidden}
+.carte::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--vert);transition:.35s}
+.carte:hover{transform:translateY(-6px);background:#fff;box-shadow:var(--ombre)}
+.carte:hover::after{width:100%}
+.carte .num{position:absolute;right:26px;top:22px;font-family:Sora;font-weight:800;font-size:44px;color:#e9ece7}
+.carte .ic{width:58px;height:58px;border-radius:16px;background:var(--encre);color:var(--vert);display:grid;place-items:center;margin-bottom:24px;transition:.3s}
+.carte:hover .ic{background:var(--vert);color:var(--encre)}
+.carte .ic .ico{width:28px;height:28px}
+.carte h3{font-size:21px;margin-bottom:10px}
+.carte p{font-size:15.5px}
+
+/* Méthode */
+.methode{background:var(--encre);color:#c9d0d3}
+.methode h2,.methode h3{color:#fff}
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.etapes::before{content:"";position:absolute;top:31px;left:6%;right:6%;height:2px;background:linear-gradient(90deg,var(--vert),rgba(135,196,86,.15))}
+.etape{padding:0 20px 0 0;position:relative}
+.etape .rond{width:64px;height:64px;border-radius:50%;background:var(--encre-2);border:2px solid var(--vert);color:var(--vert);display:grid;place-items:center;font-family:Sora;font-weight:700;font-size:20px;margin-bottom:26px;position:relative;z-index:1}
+.etape h3{font-size:20px;margin-bottom:10px}
+.etape p{font-size:15px}
+
+/* Métiers & ateliers */
+.metiers{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.bloc{background:#fff;border:1px solid var(--ligne);border-radius:var(--r);padding:38px}
+.bloc h3{font-size:24px;margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.bloc h3 .ico{color:var(--vert-f);width:28px;height:28px}
+.bloc > p{margin-bottom:24px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--fond);border:1px solid var(--ligne);font-weight:500;font-size:14.5px;color:var(--encre-2)}
+.chip .ico{width:17px;height:17px;color:var(--vert-f)}
+.ateliers{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.atelier{display:flex;gap:14px;align-items:center;padding:18px;border-radius:14px;background:var(--fond)}
+.atelier .pastille{width:46px;height:46px;border-radius:12px;background:var(--vert);color:var(--encre);display:grid;place-items:center}
+.atelier b{font-family:Sora;color:var(--encre);font-size:15.5px}
+
+/* Réalisations */
+.realisations{background:#fff}
+.real-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:46px}
+.real-head .titre{margin:0}
+.filtres{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:560px}
+.filtres button{font:600 14px Sora;padding:10px 18px;border-radius:999px;border:1px solid var(--ligne);background:#fff;cursor:pointer;color:var(--encre-2);transition:.2s}
+.filtres button.on,.filtres button:hover{background:var(--encre);color:#fff;border-color:var(--encre)}
+.galerie{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:210px;gap:16px}
+.g{position:relative;border-radius:16px;overflow:hidden;cursor:zoom-in;transition:opacity .3s}
+.g img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.g:hover img{transform:scale(1.06)}
+.g figcaption{position:absolute;inset:auto 0 0 0;padding:40px 20px 18px;background:linear-gradient(transparent,rgba(12,16,18,.85));color:#fff;font-family:Sora;font-weight:600;font-size:16px;display:flex;justify-content:space-between;align-items:flex-end}
+.g figcaption small{display:block;font-family:Inter;font-weight:500;font-size:12.5px;color:var(--vert);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.g figcaption .ico{opacity:0;transform:translateX(-6px);transition:.3s}
+.g:hover figcaption .ico{opacity:1;transform:none}
+.g1{grid-column:span 4;grid-row:span 2}.g2{grid-column:span 2;grid-row:span 2}
+.g3{grid-column:span 2}.g4{grid-column:span 2}.g5{grid-column:span 2}
+.g.cache{display:none}
+.note-photo{margin-top:18px;font-size:13px;color:var(--gris)}
+
+/* Projets types */
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.type{background:#fff;border-radius:var(--r);padding:28px 24px;border:1px solid var(--ligne);display:flex;flex-direction:column;gap:14px;transition:.3s}
+.type:hover{border-color:var(--vert);transform:translateY(-4px)}
+.type .ico{width:34px;height:34px;color:var(--vert-f)}
+.type b{font-family:Sora;color:var(--encre);font-size:17px}
+.type span{font-size:14.5px}
+
+/* Groupe */
+.groupe{background:linear-gradient(120deg,var(--vert-c),#fff 60%)}
+.groupe-in{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center}
+.groupe-chiffres{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.gc{background:#fff;border-radius:var(--r);padding:30px;box-shadow:0 10px 30px -22px rgba(0,0,0,.4)}
+.gc strong{font-family:Sora;font-size:42px;color:var(--encre);display:block;line-height:1}
+.gc strong i{font-style:normal;color:var(--vert-f)}
+.gc span{font-size:14.5px;display:block;margin-top:10px}
+.poles{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 30px}
+.yeshi-logo{height:72px;width:auto;margin-bottom:18px}
+
+/* Devis */
+.devis{background:var(--encre);color:#c9d0d3;position:relative;overflow:hidden}
+.devis::before{content:"";position:absolute;right:-180px;top:-180px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(135,196,86,.22),transparent 70%)}
+.devis-in{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;position:relative}
+.devis h2{color:#fff;font-size:clamp(32px,4vw,48px);margin:14px 0 18px}
+.coord{display:grid;gap:14px;margin-top:34px}
+.coord a,.coord div{display:flex;gap:16px;align-items:center;padding:18px 20px;border-radius:14px;background:var(--encre-2);border:1px solid rgba(255,255,255,.06);transition:.25s;color:#fff}
+.coord a:hover{border-color:var(--vert);transform:translateX(4px)}
+.coord .pastille{width:44px;height:44px;border-radius:12px;background:rgba(135,196,86,.14);color:var(--vert);display:grid;place-items:center;flex:none}
+.coord small{display:block;color:#93a0a5;font-size:12.5px;text-transform:uppercase;letter-spacing:.08em}
+.coord b{font-weight:600;font-size:15.5px}
+form{background:#fff;border-radius:22px;padding:38px;color:var(--texte);box-shadow:0 30px 70px -30px rgba(0,0,0,.6)}
+form h3{font-size:22px;margin-bottom:6px}
+form .sous{font-size:14.5px;margin-bottom:24px;color:var(--gris)}
+.choix{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.choix input{display:none}
+.choix label{padding:10px 15px;border-radius:999px;border:1.5px solid var(--ligne);font-size:14px;font-weight:500;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:7px}
+.choix input:checked+label{border-color:var(--vert);background:var(--vert-c);color:var(--encre)}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.champ{display:flex;flex-direction:column;gap:6px}
+.champ.plein{grid-column:1/-1}
+.champ label{font-size:13px;font-weight:600;color:var(--encre-2)}
+.champ input,.champ select,.champ textarea{font:15px Inter;padding:13px 14px;border:1.5px solid var(--ligne);border-radius:12px;background:var(--fond);color:var(--encre);transition:.2s}
+.champ input:focus,.champ select:focus,.champ textarea:focus{outline:0;border-color:var(--vert);background:#fff}
+.champ textarea{min-height:100px;resize:vertical}
+form .btn{width:100%;justify-content:center;margin-top:20px;padding:16px}
+.merci{display:none;text-align:center;padding:30px 10px}
+.merci .ico{width:56px;height:56px;color:var(--vert-f);margin:0 auto 14px}
+
+/* Carte */
+.plan{height:380px;border:0;width:100%;display:block;filter:grayscale(.35);background:#e7eae5}
+
+/* FAQ */
+.faq{max-width:860px;margin:0 auto}
+details{background:#fff;border:1px solid var(--ligne);border-radius:16px;margin-bottom:12px;transition:.2s}
+details[open]{border-color:var(--vert);box-shadow:0 14px 30px -24px rgba(0,0,0,.4)}
+summary{list-style:none;cursor:pointer;padding:22px 26px;font-family:Sora;font-weight:600;color:var(--encre);font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary .plus{width:32px;height:32px;border-radius:50%;background:var(--fond);display:grid;place-items:center;flex:none;transition:.3s}
+details[open] summary .plus{transform:rotate(45deg);background:var(--vert)}
+details p{padding:0 26px 24px;font-size:15.5px}
+
+/* Pied */
+footer{background:#0C1012;color:#93a0a5;padding:70px 0 30px;font-size:14.5px}
+.pied{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px}
+.pied h4{color:#fff;font-size:15px;margin-bottom:16px}
+.pied ul{list-style:none;display:grid;gap:10px}
+.pied a:hover{color:var(--vert)}
+.pied .logo-blanc{background:#fff;border-radius:14px;padding:12px;display:inline-block;margin-bottom:18px}
+.pied .logo-blanc img{height:58px}
+.bas{border-top:1px solid rgba(255,255,255,.08);margin-top:50px;padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px}
+
+/* Boutons flottants */
+.flot{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;flex-direction:column;gap:12px}
+.flot a,.flot button{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);border:0;cursor:pointer;transition:.25s}
+.flot a:hover,.flot button:hover{transform:scale(1.08)}
+.flot .appel{background:var(--vert);color:var(--encre)}
+.flot .haut{background:#fff;color:var(--encre);opacity:0;pointer-events:none}
+.flot .haut.vu{opacity:1;pointer-events:auto}
+
+/* Visionneuse */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(8,10,12,.94);display:none;align-items:center;justify-content:center;padding:4vw}
+.lb.on{display:flex}
+.lb img{max-height:84vh;border-radius:12px}
+.lb button{position:absolute;background:rgba(255,255,255,.1);border:0;color:#fff;width:52px;height:52px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.lb .x{top:24px;right:24px}.lb .g-{left:24px}.lb .d-{right:24px}
+.lb p{position:absolute;bottom:26px;left:0;right:0;text-align:center;color:#fff;font-family:Sora}
+
+/* Apparition */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.rv.vu{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+/* Mobile */
+@media (max-width:1000px){
+  .menu,.tel-link{display:none}
+  .burger{display:block}
+  .menu.ouvert{display:flex;flex-direction:column;position:absolute;top:76px;left:0;right:0;background:#fff;padding:20px 4vw 28px;gap:16px;border-bottom:1px solid var(--ligne)}
+  .apropos,.groupe-in,.devis-in,.metiers{grid-template-columns:1fr}
+  .grille-services,.types{grid-template-columns:1fr 1fr}
+  .etapes{grid-template-columns:1fr 1fr;gap:40px}.etapes::before{display:none}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .galerie{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
+  .g1,.g2{grid-column:span 2;grid-row:span 2}.g3,.g4,.g5{grid-column:span 1}
+  .g5{grid-column:span 2}
+  .pied{grid-template-columns:1fr 1fr}
+  .badge-flot{right:12px}
+  .real-head{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:600px){
+  section{padding:80px 0}
+  .grille-services,.types,.etapes,.champs,.ateliers,.groupe-chiffres,.pied{grid-template-columns:1fr}
+  .nav-cta .btn{display:none}
+  form{padding:26px}
+  .bloc{padding:28px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- Icônes (tracé maison, style trait) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-fleche" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-loupe" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-crayon" viewBox="0 0 24 24"><path d="M3 21l3.8-1 11-11a2.1 2.1 0 0 0-3-3l-11 11L3 21z"/><path d="M14 7l3 3"/></symbol>
+    <symbol id="i-dossier" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></symbol>
+    <symbol id="i-plan" viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/><path d="M3 9h8v12M11 13h10M15 3v6"/></symbol>
+    <symbol id="i-casque" viewBox="0 0 24 24"><path d="M2 18h20v-2a10 10 0 0 0-20 0z"/><path d="M10 6v5M14 6v5M2 18v2h20v-2"/></symbol>
+    <symbol id="i-mur" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="M2 9.3h20M2 14.6h20M8 4v5.3M16 4v5.3M12 9.3v5.3M6 14.6V20M18 14.6V20"/></symbol>
+    <symbol id="i-pinceau" viewBox="0 0 24 24"><path d="M18 2l4 4-9.5 9.5-4-4z"/><path d="M8.5 11.5C6 11.5 4 13.5 4 16c0 2-2 3-2 3s3 2 6 1.5a4.5 4.5 0 0 0 4.5-4.5"/></symbol>
+    <symbol id="i-scie" viewBox="0 0 24 24"><path d="M3 15l12-12 6 6-12 12H3z"/><path d="M7 15l2-2M10 12l2-2M13 9l2-2"/></symbol>
+    <symbol id="i-fenetre" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M12 2v20M4 12h16"/></symbol>
+    <symbol id="i-goutte" viewBox="0 0 24 24"><path d="M12 2.7s7 7.3 7 12.3a7 7 0 0 1-14 0c0-5 7-12.3 7-12.3z"/></symbol>
+    <symbol id="i-marteau" viewBox="0 0 24 24"><path d="m15 12-8.5 8.5a2.1 2.1 0 0 1-3-3L12 9"/><path d="M17.6 15 22 10.6 13.4 2 9 6.4z"/></symbol>
+    <symbol id="i-magasin" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18"/><path d="M9 20v-6h6v6"/></symbol>
+    <symbol id="i-entrepot" viewBox="0 0 24 24"><path d="M2 21V8l10-5 10 5v13"/><path d="M6 21v-8h12v8M6 17h12"/></symbol>
+    <symbol id="i-maison" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/></symbol>
+    <symbol id="i-banque" viewBox="0 0 24 24"><path d="M3 21h18M4 10h16M12 3l9 7H3z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></symbol>
+    <symbol id="i-usine" viewBox="0 0 24 24"><path d="M2 21V10l6 4V10l6 4V6h4l2 15z"/><path d="M2 21h20"/></symbol>
+    <symbol id="i-cle" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 1.3-1.3a4 4 0 0 0-5-5L3 8.4 8.4 3z"/></symbol>
+    <symbol id="i-appart" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M8 6h2M14 6h2M8 10h2M14 10h2M8 14h2M14 14h2M10 22v-4h4v4"/></symbol>
+    <symbol id="i-camion" viewBox="0 0 24 24"><path d="M1 4h14v12H1zM15 9h4l3 3v4h-7"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></symbol>
+    <symbol id="i-reseau" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M10.5 7.5 6.5 16.5M13.5 7.5l4 9M8 19h8"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-haut" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-gauche" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-droite" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-agrandir" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-envoi" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+  </defs>
+</svg>
+
+<div class="maquette">Maquette proposée par <b>Yelema</b>, non publiée · ne constitue pas le site officiel de 64 Construction</div>
+
+<header id="haut">
+  <div class="wrap nav">
+    <a href="#accueil" class="brand" aria-label="64 Construction, accueil">
+      <img src="img/logo-64.png" alt="Logo 64 Construction">
+      <span>64 Construction<small>Une société du Yeshi Group</small></span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#entreprise">L'entreprise</a>
+      <a href="#services">Services</a>
+      <a href="#methode">Méthode</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#groupe">Le groupe</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="tel-link" href="tel:+2252721257488"><svg class="ico"><use href="#i-phone"/></svg>27 21 25 74 88</a>
+      <a class="btn btn-vert" href="#contact">Demander un devis <svg class="ico"><use href="#i-fleche"/></svg></a>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu"><svg class="ico" style="width:28px;height:28px"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="accueil" style="padding:0">
+  <div class="hero-bg" role="img" aria-label="Ouvriers sur un chantier de ferraillage"></div>
+  <div class="wrap">
+    <span class="eyebrow">Construction &amp; rénovation · Abidjan</span>
+    <h1>De la conception<br>à la <em>réalisation</em>.</h1>
+    <p class="lead">Études, permis de construire, imagerie 3D, gros œuvre, second œuvre et suivi de chantier : un seul interlocuteur pour tout votre projet, avec la force du Yeshi Group.</p>
+    <div class="hero-actions">
+      <a class="btn btn-vert" href="#contact">Parler de mon projet <svg class="ico"><use href="#i-fleche"/></svg></a>
+      <a class="btn btn-ligne" href="#realisations">Voir nos chantiers</a>
+    </div>
+    <div class="hero-stats">
+      <div><strong data-compte="100" data-pre="+">+100</strong><span>services proposés</span></div>
+      <div><strong data-compte="4">4</strong><span>ateliers internes</span></div>
+      <div><strong data-compte="20" data-pre="+">+20</strong><span>sociétés dans le groupe</span></div>
+      <div><strong data-compte="7">7</strong><span>pays de présence du groupe</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="bande" aria-hidden="true">
+  <div class="bande-track">
+    <span>Faisabilité</span><span>Conception</span><span>Permis de construire</span><span>Imagerie 3D</span><span>Plans d'exécution</span><span>Gros œuvre</span><span>Second œuvre</span><span>Menuiserie bois &amp; aluminium</span><span>Ferronnerie</span><span>Suivi de chantier</span>
+    <span>Faisabilité</span><span>Conception</span><span>Permis de construire</span><span>Imagerie 3D</span><span>Plans d'exécution</span><span>Gros œuvre</span><span>Second œuvre</span><span>Menuiserie bois &amp; aluminium</span><span>Ferronnerie</span><span>Suivi de chantier</span>
+  </div>
+</div>
+
+<section id="entreprise">
+  <div class="wrap apropos">
+    <div class="apropos-img rv">
+      <img src="img/hangar-entrepot.jpg" alt="Grand hangar à charpente métallique en fin de construction" loading="lazy">
+      <div class="badge-flot">
+        <div class="pastille"><svg class="ico"><use href="#i-reseau"/></svg></div>
+        <div><b>Né pour bâtir le groupe</b><small>Magasins, hangars, entrepôts</small></div>
+      </div>
+    </div>
+    <div class="rv d1">
+      <span class="eyebrow dark">L'entreprise</span>
+      <h2>Un bâtisseur éprouvé sur les chantiers du groupe, ouvert à vos projets.</h2>
+      <p>64 Construction a d'abord été créée pour répondre aux besoins du Yeshi Group : construire des magasins, des hangars, des entrepôts, rénover des appartements.</p>
+      <p>Elle s'ouvre aujourd'hui de plus en plus vers l'extérieur : villas, agences bancaires, bâtiments industriels jusqu'à une centrale thermique.</p>
+      <ul class="checks">
+        <li><svg class="ico"><use href="#i-check"/></svg>Tous les corps de métiers, du gros œuvre au second œuvre</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Quatre ateliers internes : menuiserie bois, aluminium, vernissage, ferronnerie</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Un parc de véhicules, de machines et d'équipements qui s'agrandit</li>
+      </ul>
+      <a class="btn btn-sombre" href="#services">Découvrir nos services <svg class="ico"><use href="#i-fleche"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="titre rv">
+      <span class="eyebrow dark">Nos services</span>
+      <h2>Tout le projet, de la première idée à la remise des clés.</h2>
+      <p>Une équipe intégrée qui pilote chaque étape, pour moins d'intermédiaires et des délais tenus.</p>
+    </div>
+    <div class="grille-services">
+      <article class="carte rv"><span class="num">01</span><div class="ic"><svg class="ico"><use href="#i-loupe"/></svg></div><h3>Faisabilité d'opérations</h3><p>Analyse du terrain, du programme et des contraintes pour valider votre projet avant d'investir.</p></article>
+      <article class="carte rv d1"><span class="num">02</span><div class="ic"><svg class="ico"><use href="#i-crayon"/></svg></div><h3>Conception</h3><p>Esquisses et plans adaptés à votre usage, votre budget et votre terrain.</p></article>
+      <article class="carte rv d2"><span class="num">03</span><div class="ic"><svg class="ico"><use href="#i-dossier"/></svg></div><h3>Permis de construire</h3><p>Montage complet du dossier de permis de construire.</p></article>
+      <article class="carte rv"><span class="num">04</span><div class="ic"><svg class="ico"><use href="#i-cube"/></svg></div><h3>Imagerie 3D et de synthèse</h3><p>Visualisez votre bâtiment avant le premier coup de pelle, pour décider en confiance.</p></article>
+      <article class="carte rv d1"><span class="num">05</span><div class="ic"><svg class="ico"><use href="#i-plan"/></svg></div><h3>Plans d'exécution</h3><p>Des plans détaillés pour un chantier précis, sans improvisation.</p></article>
+      <article class="carte rv d2"><span class="num">06</span><div class="ic"><svg class="ico"><use href="#i-casque"/></svg></div><h3>Réalisation &amp; suivi de chantier</h3><p>Exécution tous corps d'état et suivi rigoureux jusqu'à la réception.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="methode" id="methode">
+  <div class="wrap">
+    <div class="titre rv">
+      <span class="eyebrow">Notre méthode</span>
+      <h2>Quatre étapes, un seul interlocuteur.</h2>
+    </div>
+    <div class="etapes">
+      <div class="etape rv"><div class="rond">1</div><h3>Écoute &amp; étude</h3><p>Vos besoins, votre terrain, votre budget : nous vérifions la faisabilité.</p></div>
+      <div class="etape rv d1"><div class="rond">2</div><h3>Conception &amp; 3D</h3><p>Plans, imagerie de synthèse et dossier de permis de construire.</p></div>
+      <div class="etape rv d2"><div class="rond">3</div><h3>Construction</h3><p>Gros œuvre, second œuvre et fabrication dans nos ateliers.</p></div>
+      <div class="etape rv d3"><div class="rond">4</div><h3>Suivi &amp; livraison</h3><p>Contrôle de chaque étape jusqu'à la remise de votre bâtiment.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="metiers">
+  <div class="wrap">
+    <div class="titre rv">
+      <span class="eyebrow dark">Savoir-faire</span>
+      <h2>Tous les corps de métiers, et nos propres ateliers.</h2>
+    </div>
+    <div class="metiers">
+      <div class="bloc rv">
+        <h3><svg class="ico"><use href="#i-mur"/></svg>Du gros œuvre au second œuvre</h3>
+        <p>Nous intervenons sur l'ensemble des lots d'un bâtiment.</p>
+        <div class="chips">
+          <span class="chip"><svg class="ico"><use href="#i-mur"/></svg>Gros œuvre</span>
+          <span class="chip"><svg class="ico"><use href="#i-entrepot"/></svg>Charpente métallique</span>
+          <span class="chip"><svg class="ico"><use href="#i-pinceau"/></svg>Second œuvre &amp; finitions</span>
+          <span class="chip"><svg class="ico"><use href="#i-cle"/></svg>Rénovation</span>
+          <span class="chip"><svg class="ico"><use href="#i-camion"/></svg>Matériel &amp; engins</span>
+        </div>
+      </div>
+      <div class="bloc rv d1">
+        <h3><svg class="ico"><use href="#i-marteau"/></svg>Quatre ateliers internes</h3>
+        <p>Fabriquer nous-mêmes, c'est maîtriser la qualité et les délais.</p>
+        <div class="ateliers">
+          <div class="atelier"><div class="pastille"><svg class="ico"><use href="#i-scie"/></svg></div><b>Menuiserie bois</b></div>
+          <div class="atelier"><div class="pastille"><svg class="ico"><use href="#i-fenetre"/></svg></div><b>Menuiserie aluminium</b></div>
+          <div class="atelier"><div class="pastille"><svg class="ico"><use href="#i-goutte"/></svg></div><b>Vernissage</b></div>
+          <div class="atelier"><div class="pastille"><svg class="ico"><use href="#i-marteau"/></svg></div><b>Ferronnerie</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="realisations" id="realisations">
+  <div class="wrap">
+    <div class="real-head">
+      <div class="titre rv">
+        <span class="eyebrow dark">Nos chantiers</span>
+        <h2>Du ferraillage à la façade.</h2>
+      </div>
+      <div class="filtres rv" role="group" aria-label="Filtrer les chantiers">
+        <button class="on" data-f="tout">Tout</button>
+        <button data-f="chantier">Chantier</button>
+        <button data-f="industriel">Industriel</button>
+        <button data-f="commercial">Commercial</button>
+        <button data-f="3d">Imagerie 3D</button>
+      </div>
+    </div>
+    <div class="galerie">
+      <figure class="g g1 rv" data-cat="chantier"><img src="img/chantier-ferraillage.jpg" alt="Ferraillage d'une dalle" loading="lazy"><figcaption><div><small>Chantier</small>Ferraillage de dalle</div><svg class="ico"><use href="#i-agrandir"/></svg></figcaption></figure>
+      <figure class="g g2 rv d1" data-cat="3d"><img src="img/perspective-3d.jpg" alt="Perspective 3D d'un bâtiment" loading="lazy"><figcaption><div><small>Imagerie 3D</small>Perspective de synthèse</div><svg class="ico"><use href="#i-agrandir"/></svg></figcaption></figure>
+      <figure class="g g3 rv" data-cat="industriel"><img src="img/hangar-entrepot.jpg" alt="Hangar à charpente métallique" loading="lazy"><figcaption><div><small>Industriel</small>Hangar &amp; entrepôt</div><svg class="ico"><use href="#i-agrandir"/></svg></figcaption></figure>
+      <figure class="g g4 rv d1" data-cat="commercial"><img src="img/batiments-vitres.jpg" alt="Bâtiments commerciaux vitrés" loading="lazy"><figcaption><div><small>Commercial</small>Bâtiments commerciaux</div><svg class="ico"><use href="#i-agrandir"/></svg></figcaption></figure>
+      <figure class="g g5 rv d2" data-cat="chantier industriel"><img src="img/charpente-2.jpg" alt="Structure métallique en cours de montage" loading="lazy"><figcaption><div><small>Chantier</small>Structure métallique</div><svg class="ico"><use href="#i-agrandir"/></svg></figcaption></figure>
+    </div>
+    <p class="note-photo">Photos issues de la présentation de 64 Construction sur le site du Yeshi Group. Noms des projets et des maîtres d'ouvrage à compléter par l'entreprise.</p>
+  </div>
+</section>
+
+<section id="projets">
+  <div class="wrap">
+    <div class="titre rv">
+      <span class="eyebrow dark">Ce que nous construisons</span>
+      <h2>Des projets de toutes tailles.</h2>
+    </div>
+    <div class="types">
+      <div class="type rv"><svg class="ico"><use href="#i-magasin"/></svg><b>Magasins</b><span>Surfaces de vente et points de distribution.</span></div>
+      <div class="type rv d1"><svg class="ico"><use href="#i-entrepot"/></svg><b>Hangars &amp; entrepôts</b><span>Grandes portées, charpente métallique.</span></div>
+      <div class="type rv d2"><svg class="ico"><use href="#i-maison"/></svg><b>Villas</b><span>Résidences sur mesure, du plan aux finitions.</span></div>
+      <div class="type rv d3"><svg class="ico"><use href="#i-appart"/></svg><b>Rénovation d'appartements</b><span>Remise à neuf, second œuvre, aménagement.</span></div>
+      <div class="type rv"><svg class="ico"><use href="#i-banque"/></svg><b>Agences bancaires</b><span>Bâtiments tertiaires aux exigences élevées.</span></div>
+      <div class="type rv d1"><svg class="ico"><use href="#i-usine"/></svg><b>Bâtiments industriels</b><span>Jusqu'aux bâtiments d'une centrale thermique.</span></div>
+      <div class="type rv d2"><svg class="ico"><use href="#i-mur"/></svg><b>Gros œuvre seul</b><span>Structure et maçonnerie pour vos projets.</span></div>
+      <div class="type rv d3"><svg class="ico"><use href="#i-pinceau"/></svg><b>Second œuvre seul</b><span>Menuiseries, ferronnerie, finitions.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="groupe" id="groupe">
+  <div class="wrap groupe-in">
+    <div class="rv">
+      <img class="yeshi-logo" src="img/logo-yeshi.png" alt="Logo Yeshi Group">
+      <span class="eyebrow dark">La force d'un groupe</span>
+      <h2 style="font-size:clamp(30px,3.6vw,44px);margin:14px 0 18px">L'appui du Yeshi Group derrière chaque chantier.</h2>
+      <p>64 Construction s'appuie sur la synergie des sociétés du groupe et sur ses équipes qualifiées. Le groupe s'organise autour de cinq pôles :</p>
+      <div class="poles">
+        <span class="chip">Distribution</span><span class="chip">Industries</span><span class="chip">Services</span><span class="chip">Agriculture</span><span class="chip">Automotive</span>
+      </div>
+      <a class="btn btn-sombre" href="https://yeshigroup.com/fr/societes" target="_blank" rel="noopener">Découvrir le Yeshi Group <svg class="ico"><use href="#i-globe"/></svg></a>
+    </div>
+    <div class="groupe-chiffres">
+      <div class="gc rv"><strong><i>+</i>20</strong><span>entreprises dans le groupe</span></div>
+      <div class="gc rv d1"><strong>7</strong><span>pays d'Afrique : Côte d'Ivoire, Sénégal, Gabon, Congo, Centrafrique, Cameroun, Maroc</span></div>
+      <div class="gc rv d2"><strong>5</strong><span>pôles d'activité</span></div>
+      <div class="gc rv d3"><strong>4</strong><span>ateliers internes chez 64 Construction</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="devis" id="contact">
+  <div class="wrap devis-in">
+    <div class="rv">
+      <span class="eyebrow">Demande de devis</span>
+      <h2>Parlons de votre projet.</h2>
+      <p>Décrivez-nous votre besoin en deux minutes. Notre équipe revient vers vous pour en discuter.</p>
+      <div class="coord">
+        <a href="tel:+2252721257488"><span class="pastille"><svg class="ico"><use href="#i-phone"/></svg></span><span><small>Téléphone</small><b>+225 27 21 25 74 88</b></span></a>
+        <a href="mailto:secretariat@64construction.com?subject=Demande%20de%20devis"><span class="pastille"><svg class="ico"><use href="#i-mail"/></svg></span><span><small>E-mail</small><b>secretariat@64construction.com</b></span></a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Rue+des+Carrossiers+Zone+3+Treichville+Abidjan" target="_blank" rel="noopener"><span class="pastille"><svg class="ico"><use href="#i-pin"/></svg></span><span><small>Adresse</small><b>Rue des Carrossiers, Zone 3, Treichville · 01 BP 232 Abidjan 01</b></span></a>
+      </div>
+    </div>
+    <form id="form-devis" class="rv d1" novalidate>
+      <div id="etape-form">
+        <h3>Votre projet</h3>
+        <p class="sous">Quel type de projet ?</p>
+        <div class="choix">
+          <input type="radio" name="type" id="t1" value="Villa" checked><label for="t1"><svg class="ico" style="width:16px;height:16px"><use href="#i-maison"/></svg>Villa</label>
+          <input type="radio" name="type" id="t2" value="Commerce"><label for="t2"><svg class="ico" style="width:16px;height:16px"><use href="#i-magasin"/></svg>Commerce</label>
+          <input type="radio" name="type" id="t3" value="Hangar / entrepôt"><label for="t3"><svg class="ico" style="width:16px;height:16px"><use href="#i-entrepot"/></svg>Hangar / entrepôt</label>
+          <input type="radio" name="type" id="t4" value="Rénovation"><label for="t4"><svg class="ico" style="width:16px;height:16px"><use href="#i-cle"/></svg>Rénovation</label>
+          <input type="radio" name="type" id="t5" value="Bureaux / tertiaire"><label for="t5"><svg class="ico" style="width:16px;height:16px"><use href="#i-banque"/></svg>Bureaux</label>
+          <input type="radio" name="type" id="t6" value="Industriel"><label for="t6"><svg class="ico" style="width:16px;height:16px"><use href="#i-usine"/></svg>Industriel</label>
+        </div>
+        <div class="champs">
+          <div class="champ"><label for="nom">Nom complet</label><input id="nom" required placeholder="Votre nom"></div>
+          <div class="champ"><label for="tel">Téléphone</label><input id="tel" type="tel" required placeholder="+225 …"></div>
+          <div class="champ"><label for="email">E-mail</label><input id="email" type="email" placeholder="vous@exemple.com"></div>
+          <div class="champ"><label for="etape">Où en est votre projet ?</label>
+            <select id="etape"><option>Idée, je me renseigne</option><option>J'ai un terrain</option><option>J'ai des plans</option><option>Permis obtenu</option><option>Rénovation d'un existant</option></select></div>
+          <div class="champ plein"><label for="msg">Votre besoin</label><textarea id="msg" placeholder="Lieu, surface, délai souhaité…"></textarea></div>
+        </div>
+        <button type="submit" class="btn btn-vert">Envoyer ma demande <svg class="ico"><use href="#i-envoi"/></svg></button>
+      </div>
+      <div class="merci" id="merci">
+        <svg class="ico"><use href="#i-check"/></svg>
+        <h3>Votre demande est prête</h3>
+        <p class="sous" style="margin:8px 0 0">Votre messagerie s'ouvre avec le récapitulatif à envoyer au secrétariat de 64 Construction.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<iframe class="plan" title="Plan d'accès 64 Construction, Treichville Zone 3" referrerpolicy="no-referrer-when-downgrade"
+  src="https://maps.google.com/maps?q=Rue%20des%20Carrossiers%2C%20Zone%203%2C%20Treichville%2C%20Abidjan&z=15&output=embed"></iframe>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="titre rv" style="margin-left:auto;margin-right:auto;text-align:center">
+      <span class="eyebrow dark">Questions fréquentes</span>
+      <h2>Avant de vous lancer.</h2>
+    </div>
+    <div class="faq rv">
+      <details open><summary>Pouvez-vous prendre en charge tout mon projet ?<span class="plus"><svg class="ico" style="width:16px;height:16px"><use href="#i-plus"/></svg></span></summary><p>Oui. 64 Construction intervient de la faisabilité et de la conception jusqu'à la réalisation et au suivi de chantier, sur tous les corps de métiers du gros œuvre au second œuvre.</p></details>
+      <details><summary>M'aidez-vous pour le permis de construire ?<span class="plus"><svg class="ico" style="width:16px;height:16px"><use href="#i-plus"/></svg></span></summary><p>Oui, le montage du dossier de permis de construire fait partie de notre offre, tout comme les plans d'exécution.</p></details>
+      <details><summary>Puis-je voir mon bâtiment avant sa construction ?<span class="plus"><svg class="ico" style="width:16px;height:16px"><use href="#i-plus"/></svg></span></summary><p>Oui, grâce à notre service d'imagerie 3D et de synthèse : vous validez volumes, façades et ambiances avant de lancer le chantier.</p></details>
+      <details><summary>Faites-vous aussi de la rénovation ?<span class="plus"><svg class="ico" style="width:16px;height:16px"><use href="#i-plus"/></svg></span></summary><p>Oui, la rénovation d'appartements fait partie de nos métiers d'origine, avec nos ateliers de menuiserie, de vernissage et de ferronnerie.</p></details>
+      <details><summary>Comment obtenir un devis ?<span class="plus"><svg class="ico" style="width:16px;height:16px"><use href="#i-plus"/></svg></span></summary><p>Remplissez le formulaire ci-dessus, appelez le +225 27 21 25 74 88 ou écrivez à secretariat@64construction.com.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap pied">
+    <div>
+      <div class="logo-blanc"><img src="img/logo-64.png" alt="64 Construction"></div>
+      <p>De la conception à la réalisation de tous vos projets. Une société du Yeshi Group.</p>
+    </div>
+    <div><h4>Navigation</h4><ul><li><a href="#entreprise">L'entreprise</a></li><li><a href="#services">Services</a></li><li><a href="#realisations">Réalisations</a></li><li><a href="#faq">Questions fréquentes</a></li></ul></div>
+    <div><h4>Services</h4><ul><li><a href="#services">Conception</a></li><li><a href="#services">Permis de construire</a></li><li><a href="#services">Imagerie 3D</a></li><li><a href="#services">Suivi de chantier</a></li></ul></div>
+    <div><h4>Contact</h4><ul>
+      <li><a href="tel:+2252721257488">+225 27 21 25 74 88</a></li>
+      <li><a href="mailto:secretariat@64construction.com">secretariat@64construction.com</a></li>
+      <li>Rue des Carrossiers, Zone 3, Treichville, Abidjan</li>
+      <li><a href="https://yeshigroup.com" target="_blank" rel="noopener">yeshigroup.com</a></li>
+    </ul></div>
+  </div>
+  <div class="wrap bas"><span>© 64 Construction · Yeshi Group</span><span>Maquette proposée par Yelema, non publiée</span></div>
+</footer>
+
+<div class="flot">
+  <button class="haut" id="btn-haut" aria-label="Revenir en haut"><svg class="ico"><use href="#i-haut"/></svg></button>
+  <a class="appel" href="tel:+2252721257488" aria-label="Appeler 64 Construction"><svg class="ico"><use href="#i-phone"/></svg></a>
+</div>
+
+<div class="lb" id="lb" aria-hidden="true">
+  <button class="x" aria-label="Fermer"><svg class="ico"><use href="#i-x"/></svg></button>
+  <button class="g-" aria-label="Précédente"><svg class="ico"><use href="#i-gauche"/></svg></button>
+  <img alt="">
+  <button class="d-" aria-label="Suivante"><svg class="ico"><use href="#i-droite"/></svg></button>
+  <p></p>
+</div>
+
+<script>
+const h=document.querySelector('header'),bh=document.getElementById('btn-haut');
+addEventListener('scroll',()=>{h.classList.toggle('scrolled',scrollY>10);bh.classList.toggle('vu',scrollY>700)},{passive:true});
+bh.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const m=document.getElementById('menu');document.getElementById('burger').onclick=()=>m.classList.toggle('ouvert');
+m.querySelectorAll('a').forEach(a=>a.onclick=()=>m.classList.remove('ouvert'));
+// Apparition
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// Compteurs
+const cs=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,n=+el.dataset.compte,p=el.dataset.pre||'';let t0=null;
+ const f=t=>{t0=t0||t;const k=Math.min((t-t0)/1400,1);el.textContent=p+Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);cs.unobserve(el)}),{threshold:.6});
+document.querySelectorAll('[data-compte]').forEach(el=>cs.observe(el));
+// Filtres
+document.querySelectorAll('.filtres button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filtres button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ const f=b.dataset.f;document.querySelectorAll('.g').forEach(g=>g.classList.toggle('cache',f!=='tout'&&!g.dataset.cat.split(' ').includes(f)))});
+// Visionneuse
+const lb=document.getElementById('lb'),li=lb.querySelector('img'),lp=lb.querySelector('p');let idx=0;
+const vis=()=>[...document.querySelectorAll('.g:not(.cache)')];
+const ouvre=i=>{const g=vis();idx=(i+g.length)%g.length;li.src=g[idx].querySelector('img').src;lp.textContent=g[idx].querySelector('figcaption div').innerText.replace('\n',' · ');lb.classList.add('on')};
+document.querySelectorAll('.g').forEach(g=>g.onclick=()=>ouvre(vis().indexOf(g)));
+lb.querySelector('.x').onclick=()=>lb.classList.remove('on');
+lb.querySelector('.g-').onclick=e=>{e.stopPropagation();ouvre(idx-1)};
+lb.querySelector('.d-').onclick=e=>{e.stopPropagation();ouvre(idx+1)};
+lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')ouvre(idx-1);if(e.key==='ArrowRight')ouvre(idx+1)});
+// Formulaire : prépare un e-mail au secrétariat (aucun envoi automatique)
+document.getElementById('form-devis').onsubmit=e=>{e.preventDefault();
+ const nom=document.getElementById('nom'),tel=document.getElementById('tel');
+ [nom,tel].forEach(x=>x.style.borderColor=x.value.trim()?'':'#d9534f');if(!nom.value.trim()||!tel.value.trim())return;
+ const t=document.querySelector('input[name=type]:checked').value;
+ const corps=`Type de projet : ${t}\nAvancement : ${document.getElementById('etape').value}\nNom : ${nom.value}\nTéléphone : ${tel.value}\nE-mail : ${document.getElementById('email').value}\n\n${document.getElementById('msg').value}`;
+ location.href='mailto:secretariat@64construction.com?subject='+encodeURIComponent('Demande de devis · '+t)+'&body='+encodeURIComponent(corps);
+ document.getElementById('etape-form').style.display='none';document.getElementById('merci').style.display='block'};
+</script>
+</body>
+</html>
